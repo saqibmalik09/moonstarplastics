@@ -16,6 +16,9 @@ if [[ -f "${APP_DIR}/.env.production" ]]; then
 fi
 
 cd "${APP_DIR}"
+# `npm run build` regenerates src/config/image-manifest.json with a new
+# timestamp, which leaves the checkout dirty and aborts the next pull.
+git checkout -- src/config/image-manifest.json 2>/dev/null || true
 git fetch origin
 git checkout "${BRANCH}"
 git pull --ff-only origin "${BRANCH}"
