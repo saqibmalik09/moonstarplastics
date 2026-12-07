@@ -1,5 +1,6 @@
 import { customerTypes } from "@/config/business";
 import { CheckIcon } from "@/components/icons";
+import { Tx } from "@/components/Tx";
 import { Section, SectionHeading } from "@/components/ui";
 
 export function Industries() {
@@ -7,9 +8,19 @@ export function Industries() {
     <Section id="customers" labelledBy="customers-heading">
       <SectionHeading
         id="customers-heading"
-        eyebrow="Who we supply"
-        title="Businesses that order polythene shopper bags from us"
-        intro="If your business hands a bag to a customer, we can make that bag. These are the buyers we produce for most often."
+        eyebrow={<Tx en="Who we supply" ur="کسے سپلائی" />}
+        title={
+          <Tx
+            en="Businesses that order polythene shopper bags from us"
+            ur="جو کاروبار ہم سے شاپر بیگز لیتے ہیں"
+          />
+        }
+        intro={
+          <Tx
+            en="If your business hands a bag to a customer, we can make that bag. These are the buyers we produce for most often."
+            ur="اگر آپ گاہک کو بیگ دیتے ہیں تو ہم وہ بیگ بنا سکتے ہیں۔ یہ وہ خریدار ہیں جن کے لیے ہم زیادہ بناتے ہیں۔"
+          />
+        }
       />
 
       <ul className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-3">

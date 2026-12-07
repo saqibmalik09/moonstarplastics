@@ -1,5 +1,6 @@
+import Link from "next/link";
 import ReactDOM from "react-dom";
-import { business, cityLine, gallery, sizesLabel, waLink } from "@/config/business";
+import { business, cityLine, gallery, sizesLabel } from "@/config/business";
 import { buildSlides } from "@/components/OptimisedImage";
 import { Carousel } from "@/components/Carousel";
 import {
@@ -10,13 +11,14 @@ import {
   TruckIcon,
   WhatsAppIcon,
 } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 import { SHELL, buttonStyles } from "@/components/ui";
 
 const HIGHLIGHTS = [
-  { icon: ScaleIcon, label: "Sold in bulk by weight" },
-  { icon: PaletteIcon, label: "Any size, any colour" },
-  { icon: PrinterIcon, label: "Logo & name printing" },
-  { icon: TruckIcon, label: "Supplied across Pakistan" },
+  { icon: ScaleIcon, en: "Sold in bulk by weight", ur: "تھوک، وزن کے حساب سے" },
+  { icon: PaletteIcon, en: "Any size, any colour", ur: "ہر سائز، ہر رنگ" },
+  { icon: PrinterIcon, en: "Logo & name printing", ur: "لوگو اور نام پرنٹنگ" },
+  { icon: TruckIcon, en: "Supplied across Pakistan", ur: "پورے پاکستان سپلائی" },
 ];
 
 export function Hero() {
@@ -39,44 +41,44 @@ export function Hero() {
         <div>
           <p className="mb-4 inline-flex max-w-full flex-wrap items-center gap-2 rounded-full border border-brand-200 bg-white px-3 py-1.5 text-xs font-bold tracking-wide text-brand-700 uppercase">
             <span className="h-2 w-2 shrink-0 rounded-full bg-accent-500" aria-hidden="true" />
-            Manufacturer · {cityLine}
+            <Tx en={`Manufacturer · ${cityLine}`} ur={`مینوفیکچرر · ${cityLine}`} />
           </p>
 
           <h1 className="text-[2rem] leading-[1.12] sm:text-[2.5rem] lg:text-[2.9rem]">
-            Polythene Shopper Bags{" "}
-            <span className="accent-underline">Manufacturer</span> in Pakistan
+            <span className="i18n-en">
+              Buy <span className="accent-underline">polythene bags</span> in bulk in Pakistan
+            </span>
+            <span className="i18n-ur" lang="ur" dir="auto">
+              پاکستان میں تھوک <span className="accent-underline">پولی تھین بیگز</span>
+            </span>
           </h1>
 
           <p className="mt-5 max-w-xl text-[1.0625rem] leading-relaxed text-body sm:text-lg">
-            {business.brand} is a polythene bag manufacturer with factories in Rahim Yar Khan,
-            Punjab and SITE, Karachi. We make shopper bags and plastic shopping bags in bulk by
-            weight — <strong className="font-semibold text-ink-soft">any size, any colour</strong>,
-            with <strong className="font-semibold text-ink-soft">your logo or shop name printed</strong>{" "}
-            on demand — and supply shopkeepers, wholesalers and businesses across Pakistan.
-          </p>
-
-          <p
-            lang="ur"
-            dir="rtl"
-            className="mt-5 font-urdu text-[1.05rem] leading-[2.2] text-ink-soft sm:text-[1.15rem]"
-          >
-            رحیم یار خان اور کراچی میں پولی تھین شاپر بیگز کی فیکٹری — تھوک آرڈر، ہر سائز، ہر رنگ اور
-            نام یا لوگو کی پرنٹنگ
+            <Tx
+              en={`${business.brand} is a polythene bag manufacturer with factories in Rahim Yar Khan, Punjab and SITE, Karachi. Buy shopper bags and plastic shopping bags in bulk by weight — any size, any colour, logo printing on demand — delivered across Pakistan. WhatsApp ${business.phoneDisplay}.`}
+              ur={`${business.brand} رحیم یار خان اور کراچی میں پولی تھین شاپر بیگز بناتی ہے۔ تھوک آرڈر وزن کے حساب سے — ہر سائز، ہر رنگ، اور طلب پر لوگو یا دکان کا نام پرنٹ۔ واٹس ایپ ${business.phoneDisplay}۔`}
+            />
           </p>
 
           <div className="mt-7 flex flex-wrap items-center gap-3">
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WaPair
               className={`${buttonStyles.whatsapp} px-6 text-base`}
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Get bulk quote on WhatsApp
-            </a>
-            <a href="#sizes" className={`${buttonStyles.outline} px-6`}>
-              View {sizesLabel.toLowerCase()}
-            </a>
+              urLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  واٹس ایپ پر ریٹ پوچھیں
+                </>
+              }
+              enLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Get bulk quote on WhatsApp
+                </>
+              }
+            />
+            <Link href="/#sizes" className={`${buttonStyles.outline} px-6`}>
+              <Tx en={`View ${sizesLabel.toLowerCase()}`} ur="سائز دیکھیں" />
+            </Link>
           </div>
         </div>
 
@@ -98,10 +100,10 @@ export function Hero() {
       {/* Trust strip — full width so it reads as a bar, not a bullet list. */}
       <div className={`${SHELL} pb-10 lg:pb-14`}>
         <ul className="grid grid-cols-2 gap-x-4 gap-y-3 rounded-card border border-line bg-white/70 px-5 py-4 text-[0.9rem] font-semibold text-ink-soft shadow-card sm:grid-cols-4 sm:gap-x-6 sm:px-6">
-          {HIGHLIGHTS.map(({ icon: Icon, label }) => (
-            <li key={label} className="flex items-center gap-2.5">
+          {HIGHLIGHTS.map(({ icon: Icon, en, ur }) => (
+            <li key={en} className="flex items-center gap-2.5">
               <Icon className="h-5 w-5 shrink-0 text-brand-600" />
-              {label}
+              <Tx en={en} ur={ur} />
             </li>
           ))}
         </ul>

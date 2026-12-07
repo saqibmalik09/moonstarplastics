@@ -1,4 +1,5 @@
 import type { Metadata, Viewport } from "next";
+import Script from "next/script";
 import { Inter, Poppins } from "next/font/google";
 import { business } from "@/config/business";
 import { ogImage } from "@/lib/images";
@@ -26,34 +27,39 @@ const poppins = Poppins({
    subsets: ["arabic"], weight: ["500"], display: "swap", preload: false,
    variable: "--font-urdu", and add its .variable to the <html> className. */
 
-const TITLE = "Polythene Shopper Bags Manufacturer Pakistan | Moonstar Plastics";
-const DESCRIPTION =
-  "Moonstar Plastics, polythene shopper bag factories in Rahim Yar Khan and Karachi. Bulk plastic shopping bags by weight, any size or colour, with logo printing on demand. WhatsApp +92 325 2265427.";
+const TITLE = "Buy Bulk Polythene Bags in Pakistan | Moonstar Plastics";
+const DESCRIPTION = `Moonstar Plastics manufactures polythene bags in bulk at factories in Rahim Yar Khan and Karachi. Wholesale shopper bags by weight, any size or colour, logo printing. WhatsApp ${business.phoneDisplay}.`;
 
 export const metadata: Metadata = {
   metadataBase: new URL(business.siteUrl),
-  title: TITLE,
+  title: {
+    default: TITLE,
+    template: `%s | ${business.brand}`,
+  },
   description: DESCRIPTION,
   applicationName: business.brand,
   keywords: [
+    "buy polythene bags in Pakistan",
+    "bulk polythene bags Pakistan",
+    "polythene bag supplier Pakistan",
+    "polythene bag manufacturer Pakistan",
+    "wholesale polythene bags",
     "polythene shopper bags",
     "plastic shopping bags",
     "shopper bag manufacturer Pakistan",
     "polythene bag factory Punjab",
     "custom size shopper bags",
-    "bulk polythene bags",
     "wholesale shopper bags Pakistan",
     "printed shopper bags Pakistan",
     "logo printed polythene bags",
     "shopper bags Rahim Yar Khan",
     "polythene bag factory Karachi",
-    "shopper bags SITE Karachi",
+    "Moonstar Plastics WhatsApp",
     "polythene bags Sindh Industrial Trading Estate",
   ],
   authors: [{ name: business.brand }],
   creator: business.brand,
   publisher: business.brand,
-  alternates: { canonical: "/" },
   robots: {
     index: true,
     follow: true,
@@ -105,13 +111,17 @@ export const viewport: Viewport = {
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (
-    <html lang="en" className={`${inter.variable} ${poppins.variable}`}>
+    <html lang="ur" data-lang="ur" className={`${inter.variable} ${poppins.variable}`}>
       <body className="bg-white antialiased">
+        <Script id="lang-boot" strategy="beforeInteractive">
+          {`(function(){try{var l=localStorage.getItem("moonstar-lang");if(l==="en"||l==="ur"){document.documentElement.setAttribute("data-lang",l);document.documentElement.lang=l==="ur"?"ur":"en";}}catch(e){}})();`}
+        </Script>
         <a
           href="#main"
           className="sr-only focus:not-sr-only focus:fixed focus:top-3 focus:left-3 focus:z-[60] focus:rounded-full focus:bg-brand-800 focus:px-5 focus:py-3 focus:font-semibold focus:text-white"
         >
-          Skip to content
+          <span className="i18n-ur">مواد پر جائیں</span>
+          <span className="i18n-en">Skip to content</span>
         </a>
         {children}
       </body>

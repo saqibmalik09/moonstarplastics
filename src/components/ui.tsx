@@ -85,7 +85,7 @@ export function Eyebrow({ children }: { children: ReactNode }) {
 
 type SectionHeadingProps = {
   id: string;
-  eyebrow?: string;
+  eyebrow?: ReactNode;
   title: ReactNode;
   intro?: ReactNode;
   align?: "left" | "center";

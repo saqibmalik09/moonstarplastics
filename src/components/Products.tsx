@@ -1,5 +1,6 @@
-import { products, waLink } from "@/config/business";
+import { products } from "@/config/business";
 import { CheckIcon, productIcons, WhatsAppIcon } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 import { Card, IconBubble, Section, SectionHeading, buttonStyles } from "@/components/ui";
 
 export function Products() {
@@ -7,9 +8,19 @@ export function Products() {
     <Section id="products" labelledBy="products-heading">
       <SectionHeading
         id="products-heading"
-        eyebrow="What we manufacture"
-        title="Shopper bags, printed bags, custom sizes and liquid-grade bags"
-        intro="Every item below is produced at our own factory, including the printing. Pick the closest match and send us your size, colour and quantity — we will confirm the rate on WhatsApp."
+        eyebrow={<Tx en="What we manufacture" ur="ہم کیا بناتے ہیں" />}
+        title={
+          <Tx
+            en="Shopper bags, printed bags, custom sizes and liquid-grade bags"
+            ur="شاپر بیگز، پرنٹڈ بیگز، کسٹم سائز اور مائع والے بیگز"
+          />
+        }
+        intro={
+          <Tx
+            en="Every item below is produced at our own factory, including the printing. Pick the closest match and send us your size, colour and quantity — we will confirm the rate on WhatsApp."
+            ur="نیچے ہر چیز ہماری فیکٹری میں بنتی ہے، پرنٹنگ سمیت۔ سائز، رنگ اور مقدار واٹس ایپ پر بھیجیں — ریٹ وہیں بتائیں گے۔"
+          />
+        }
       />
 
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-3">
@@ -41,16 +52,25 @@ export function Products() {
                   ))}
                 </ul>
 
-                <a
-                  href={waLink(product.waMessage)}
-                  target="_blank"
-                  rel="noopener noreferrer"
-                  aria-label={`Ask the price of ${product.name} on WhatsApp`}
+                <WaPair
+                  enMsg={product.waMessage}
+                  urMsg={`السلام علیکم مون اسٹار پلاسٹکس، ${product.name} کا ریٹ چاہیے۔ سائز / مقدار:`}
+                  ariaEn={`Ask the price of ${product.name} on WhatsApp`}
+                  ariaUr={`${product.name} واٹس ایپ`}
                   className={`${buttonStyles.outline} mt-5 w-full`}
-                >
-                  <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
-                  Ask price on WhatsApp
-                </a>
+                  urLabel={
+                    <>
+                      <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
+                      واٹس ایپ پر ریٹ
+                    </>
+                  }
+                  enLabel={
+                    <>
+                      <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
+                      Ask price on WhatsApp
+                    </>
+                  }
+                />
               </Card>
             </li>
           );

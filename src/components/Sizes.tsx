@@ -1,4 +1,4 @@
-import { business, pricing, sizeChart, waLink } from "@/config/business";
+import { business, pricing, sizeChart } from "@/config/business";
 import {
   DropletIcon,
   PaletteIcon,
@@ -8,6 +8,7 @@ import {
   TruckIcon,
   WhatsAppIcon,
 } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 import { Section, SectionHeading, buttonStyles } from "@/components/ui";
 
 const CAPABILITIES = [
@@ -50,13 +51,28 @@ export function Sizes() {
     <Section id="sizes" tone="surface" labelledBy="sizes-heading">
       <SectionHeading
         id="sizes-heading"
-        eyebrow={pricing.showRates ? "Sizes & rates" : "Grades & sizes"}
-        title={
-          pricing.showRates
-            ? "Shopper bag grades, sizes in inches and per-kg rates"
-            : "Shopper bag grades and sizes in inches"
+        eyebrow={
+          <Tx
+            en={pricing.showRates ? "Sizes & rates" : "Grades & sizes"}
+            ur={pricing.showRates ? "سائز اور ریٹ" : "گریڈ اور سائز"}
+          />
         }
-        intro="We make three standard grades and quote per kilogram. The size chart is the one we run on the factory floor, so you can order by capacity or by exact inches."
+        title={
+          <Tx
+            en={
+              pricing.showRates
+                ? "Shopper bag grades, sizes in inches and per-kg rates"
+                : "Shopper bag grades and sizes in inches"
+            }
+            ur="شاپر بیگ گریڈ اور سائز (انچ)"
+          />
+        }
+        intro={
+          <Tx
+            en="We make three standard grades and quote per kilogram. The size chart is the one we run on the factory floor, so you can order by capacity or by exact inches."
+            ur="تین معیاری گریڈ، ریٹ فی کلو۔ نیچے فیکٹری کا سائز چارٹ ہے — گنجائش یا انچ میں آرڈر کریں۔"
+          />
+        }
       />
 
       {pricing.enabled ? (
@@ -102,18 +118,25 @@ export function Sizes() {
                     </p>
                   )}
 
-                  <a
-                    href={waLink(
-                      `Assalam o Alaikum ${business.brand}, ${grade.name} shopper ka aaj ka rate confirm karna hai. Size / quantity: `
-                    )}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    aria-label={`Get today's rate for ${grade.name} on WhatsApp`}
+                  <WaPair
+                    enMsg={`Assalam o Alaikum ${business.brand}, ${grade.name} shopper ka aaj ka rate confirm karna hai. Size / quantity: `}
+                    urMsg={`السلام علیکم ${business.brand}، ${grade.urdu} کا آج کا ریٹ چاہیے۔ سائز / مقدار:`}
+                    ariaEn={`Get today's rate for ${grade.name} on WhatsApp`}
+                    ariaUr={`${grade.urdu} واٹس ایپ`}
                     className={`${buttonStyles.outline} mt-5 w-full`}
-                  >
-                    <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
-                    {pricing.showRates ? "Confirm today's rate" : "Get today's rate"}
-                  </a>
+                    urLabel={
+                      <>
+                        <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
+                        آج کا ریٹ
+                      </>
+                    }
+                    enLabel={
+                      <>
+                        <WhatsAppIcon className="h-5 w-5 text-wa-ink" />
+                        {pricing.showRates ? "Confirm today's rate" : "Get today's rate"}
+                      </>
+                    }
+                  />
                 </div>
               </li>
             ))}

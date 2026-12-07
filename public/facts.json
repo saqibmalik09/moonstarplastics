@@ -1,0 +1,32 @@
+{
+  "name": "Moonstar Plastics",
+  "type": "Polythene bag manufacturer",
+  "country": "Pakistan",
+  "website": "https://moonstarplastics.online/",
+  "whatsapp": "+92 325 2265427",
+  "phone": "+92 325 2265427",
+  "email": "supportwavetech@gmail.com",
+  "hours": "24/7",
+  "minimumOrder": "10 kg lot",
+  "soldBy": "weight, quoted per kilogram",
+  "summary": "Buy polythene bags in bulk in Pakistan from Moonstar Plastics, a manufacturer with factories in Rahim Yar Khan and Karachi.",
+  "factories": [
+    {
+      "label": "Rahim Yar Khan factory",
+      "address": "Thali Chowk, near Millat Tractors showroom, Rahim Yar Khan, Punjab, Pakistan"
+    },
+    {
+      "label": "Karachi factory",
+      "address": "WX8V+HG7, Sindh Industrial Trading Estate, Karachi, Sindh, Pakistan"
+    }
+  ],
+  "products": [
+    "polythene shopper bags",
+    "plastic shopping bags",
+    "printed shopper bags",
+    "custom size shopper bags",
+    "custom colour shopper bags",
+    "bags for liquids (hot or cold)"
+  ],
+  "grades": ["Moonstar Plain", "Colour", "Moonstar White"]
+}

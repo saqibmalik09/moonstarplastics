@@ -1,5 +1,6 @@
-import { business, faqs, waLink } from "@/config/business";
+import { business, faqs } from "@/config/business";
 import { ChevronDownIcon, WhatsAppIcon } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 import { Section, SectionHeading, buttonStyles } from "@/components/ui";
 
 /**
@@ -12,9 +13,19 @@ export function Faq() {
     <Section id="faq" tone="surface" labelledBy="faq-heading">
       <SectionHeading
         id="faq-heading"
-        eyebrow="Questions & answers"
-        title="Polythene shopper bag questions, answered"
-        intro="The things buyers ask us most often on WhatsApp. If your question is not here, just ask — we answer from the factory."
+        eyebrow={<Tx en="Questions & answers" ur="سوالات" />}
+        title={
+          <Tx
+            en="Polythene shopper bag questions, answered"
+            ur="شاپر بیگز کے عام سوالات"
+          />
+        }
+        intro={
+          <Tx
+            en="The things buyers ask us most often on WhatsApp. If your question is not here, just ask — we answer from the factory."
+            ur="خریدار واٹس ایپ پر یہی پوچھتے ہیں۔ اگر سوال یہاں نہیں، فیکٹری سے پوچھ لیں۔"
+          />
+        }
       />
 
       <div className="grid gap-8 lg:grid-cols-[1.4fr_1fr] lg:gap-12">
@@ -37,25 +48,34 @@ export function Faq() {
 
         <aside className="lg:sticky lg:top-32 lg:self-start">
           <div className="rounded-xl2 border border-brand-100 bg-white p-6 shadow-card">
-            <h3 className="text-[1.15rem] font-bold">Still deciding?</h3>
+            <h3 className="text-[1.15rem] font-bold">
+              <Tx en="Still deciding?" ur="ابھی سوچ رہے ہیں؟" />
+            </h3>
             <p className="mt-2 text-[0.95rem] leading-relaxed text-body">
-              Send us a photo of the bag you use now, or just the size, colour and the name you want
-              printed. We will tell you straight away whether we can make it, and what the current
-              rate is.
+              <Tx
+                en="Send us a photo of the bag you use now, or just the size, colour and the name you want printed. We will tell you straight away whether we can make it, and what the current rate is."
+                ur="استعمال ہونے والا بیگ، سائز، رنگ یا پرنٹ کا نام بھیجیں۔ فوری بتائیں گے بن سکتا ہے یا نہیں، اور آج کا ریٹ کیا ہے۔"
+              />
             </p>
-            <a
-              href={waLink(
-                `Assalam o Alaikum ${business.brand}, mujhe shopper bags ke baare mein poochna hai. Meri requirement: `
-              )}
-              target="_blank"
-              rel="noopener noreferrer"
+            <WaPair
+              enMsg={`Assalam o Alaikum ${business.brand}, mujhe shopper bags ke baare mein poochna hai. Meri requirement: `}
+              urMsg={`السلام علیکم ${business.brand}، شاپر بیگز کے بارے میں پوچھنا ہے۔ میری ضرورت:`}
               className={`${buttonStyles.whatsapp} mt-5 w-full`}
-            >
-              <WhatsAppIcon className="h-5 w-5" />
-              Ask on WhatsApp
-            </a>
+              urLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  واٹس ایپ پر پوچھیں
+                </>
+              }
+              enLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5" />
+                  Ask on WhatsApp
+                </>
+              }
+            />
             <p className="mt-3 text-center text-[0.8rem] text-muted">
-              Replies come from the factory, 24/7.
+              <Tx en="Replies come from the factory, 24/7." ur="جواب فیکٹری سے آتا ہے، چوبیس گھنٹے۔" />
             </p>
           </div>
         </aside>

@@ -164,3 +164,17 @@
     padding-bottom: 0.06em;
   }
 }
+
+/* Urdu (default) vs English — both are in the HTML; only one is shown. */
+html[data-lang="ur"] .i18n-en,
+html:not([data-lang]) .i18n-en {
+  display: none !important;
+}
+html[data-lang="en"] .i18n-ur {
+  display: none !important;
+}
+.i18n-ur {
+  font-family: var(--font-urdu);
+  text-transform: none;
+  letter-spacing: 0;
+}

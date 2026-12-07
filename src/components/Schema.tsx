@@ -2,8 +2,8 @@ import { business, faqs, locations, products, type FactoryLocation } from "@/con
 import { ogImage } from "@/lib/images";
 
 /**
- * One JSON-LD @graph for the whole page: Organization, LocalBusiness, WebSite,
- * WebPage, an OfferCatalog of what we manufacture, and the FAQ.
+ * One JSON-LD @graph: Organization + Manufacturer, LocalBusiness, WebSite,
+ * WebPage, OfferCatalog, and (on the homepage) FAQPage.
  *
  * Deliberately omitted: price, ratings and reviews. Rates are quoted per order
  * on WhatsApp rather than published, and the reviews are not independently
@@ -23,6 +23,13 @@ function postalAddress(loc: FactoryLocation) {
   };
 }
 
+function areaServed() {
+  return [
+    ...business.areaServed.map((name) => ({ "@type": "Country", name })),
+    ...business.servedCities.map((name) => ({ "@type": "City", name })),
+  ];
+}
+
 function localBusinessNode(
   loc: FactoryLocation,
   orgId: string,
@@ -30,16 +37,16 @@ function localBusinessNode(
   imageUrl: string | undefined
 ) {
   return {
-    "@type": ["LocalBusiness", "Store"],
+    "@type": ["LocalBusiness", "Manufacturer"],
     "@id": `${siteUrl}/#factory-${loc.slug}`,
     name: `${business.brand} — ${loc.city}`,
     parentOrganization: { "@id": orgId },
     url: `${siteUrl}/`,
-    description: business.shortDescription,
+    description: business.googleDescription,
     telephone: business.phoneHref,
     email: business.email,
     address: postalAddress(loc),
-    areaServed: business.areaServed.map((name) => ({ "@type": "Country", name })),
+    areaServed: areaServed(),
     currenciesAccepted: "PKR",
     ...(imageUrl ? { image: imageUrl } : {}),
     ...(loc.mapsUrl ? { hasMap: loc.mapsUrl } : {}),
@@ -75,34 +82,57 @@ function localBusinessNode(
   };
 }
 
-export function Schema() {
+export function Schema({
+  pageTitle,
+  pagePath = "/",
+  pageDescription,
+  includeFaq = true,
+}: {
+  pageTitle?: string;
+  pagePath?: string;
+  pageDescription?: string;
+  includeFaq?: boolean;
+} = {}) {
   const { siteUrl, brand } = business;
   const hq = locations[0];
   const orgId = `${siteUrl}/#organization`;
   const businessId = `${siteUrl}/#localbusiness`;
   const siteId = `${siteUrl}/#website`;
+  const pageUrl = `${siteUrl}${pagePath}`;
   const imageUrl = ogImage ? `${siteUrl}${ogImage}` : undefined;
 
   const sameAs = Object.values(business.social).filter(Boolean);
   const hqAddress = postalAddress(hq);
+  const description = pageDescription || business.googleDescription;
 
   const graph: Record<string, unknown>[] = [
     {
-      "@type": "Organization",
+      "@type": ["Organization", "Manufacturer"],
       "@id": orgId,
       name: brand,
       legalName: business.legalName,
       url: `${siteUrl}/`,
-      description: business.shortDescription,
+      description: business.googleDescription,
       foundingDate: String(business.foundedYear),
+      telephone: business.phoneHref,
+      email: business.email,
       ...(imageUrl ? { logo: { "@type": "ImageObject", url: imageUrl } } : {}),
       address: hqAddress,
       location: [
         { "@id": businessId },
         ...locations.slice(1).map((loc) => ({ "@id": `${siteUrl}/#factory-${loc.slug}` })),
       ],
-      areaServed: business.areaServed.map((name) => ({ "@type": "Country", name })),
+      areaServed: areaServed(),
       knowsLanguage: ["en", "ur"],
+      knowsAbout: [
+        "polythene bags",
+        "polythene shopper bags",
+        "plastic shopping bags",
+        "bulk polythene bags Pakistan",
+        "wholesale polythene bags",
+        "printed shopper bags",
+        "custom size polythene bags",
+      ],
       ...(sameAs.length ? { sameAs } : {}),
       contactPoint: [
         {
@@ -112,6 +142,20 @@ export function Schema() {
           email: business.email,
           availableLanguage: ["English", "Urdu"],
           areaServed: "PK",
+          hoursAvailable: {
+            "@type": "OpeningHoursSpecification",
+            dayOfWeek: [
+              "Monday",
+              "Tuesday",
+              "Wednesday",
+              "Thursday",
+              "Friday",
+              "Saturday",
+              "Sunday",
+            ],
+            opens: "00:00",
+            closes: "23:59",
+          },
         },
       ],
     },
@@ -122,16 +166,16 @@ export function Schema() {
       "@type": "WebSite",
       "@id": siteId,
       url: `${siteUrl}/`,
-      name: `${brand} — polythene shopper bag manufacturer`,
+      name: `${brand} — bulk polythene bags manufacturer Pakistan`,
       inLanguage: "en-PK",
       publisher: { "@id": orgId },
     },
     {
       "@type": "WebPage",
-      "@id": `${siteUrl}/#webpage`,
-      url: `${siteUrl}/`,
-      name: `Polythene Shopper Bags Manufacturer Pakistan | ${brand}`,
-      description: business.shortDescription,
+      "@id": `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: pageTitle || `Buy bulk polythene bags in Pakistan | ${brand}`,
+      description,
       isPartOf: { "@id": siteId },
       about: { "@id": orgId },
       inLanguage: "en-PK",
@@ -154,11 +198,14 @@ export function Schema() {
           manufacturer: { "@id": orgId },
         },
         availability: "https://schema.org/InStock",
-        areaServed: business.areaServed.map((name) => ({ "@type": "Country", name })),
+        areaServed: areaServed(),
         seller: { "@id": orgId },
       })),
     },
-    {
+  ];
+
+  if (includeFaq) {
+    graph.push({
       "@type": "FAQPage",
       "@id": `${siteUrl}/#faq`,
       inLanguage: "en-PK",
@@ -168,8 +215,8 @@ export function Schema() {
         name: faq.q,
         acceptedAnswer: { "@type": "Answer", text: faq.a },
       })),
-    },
-  ];
+    });
+  }
 
   return (
     <script

@@ -1,4 +1,4 @@
-import { business, formatAddress, locations, navLinks, waLink } from "@/config/business";
+import { business, formatAddress, locations, navLinks } from "@/config/business";
 import { LogoMark } from "@/components/Logo";
 import {
   FacebookIcon,
@@ -11,6 +11,7 @@ import {
   WhatsAppIcon,
   YouTubeIcon,
 } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 import { SHELL } from "@/components/ui";
 
 const SOCIAL = [
@@ -35,9 +36,10 @@ export function Footer() {
               <span className="font-display text-lg font-bold text-ink">{business.brand}</span>
             </div>
             <p className="mt-3 max-w-sm text-[0.9375rem] leading-relaxed text-body">
-              Polythene shopper bag manufacturer with factories in Rahim Yar Khan, Punjab and SITE
-              Karachi, Sindh. Bulk supply by weight — any size, any colour — across Pakistan, with
-              export enquiries welcome.
+              <Tx
+                en="Polythene shopper bag manufacturer with factories in Rahim Yar Khan, Punjab and SITE Karachi, Sindh. Bulk supply by weight — any size, any colour — across Pakistan, with export enquiries welcome."
+                ur="پولی تھین شاپر بیگ مینوفیکچرر — فیکٹریاں رحیم یار خان اور کراچی۔ تھوک وزن کے حساب سے، ہر سائز ہر رنگ، پورے پاکستان۔"
+              />
             </p>
 
             {activeSocial.length > 0 ? (
@@ -61,7 +63,7 @@ export function Footer() {
 
           <nav aria-label="Footer">
             <h2 className="text-[0.78rem] font-bold tracking-[0.12em] text-muted uppercase">
-              On this page
+              <Tx en="On this page" ur="اس صفحے پر" />
             </h2>
             <ul className="mt-4 space-y-2.5">
               {navLinks.map((link) => (
@@ -70,26 +72,65 @@ export function Footer() {
                     href={link.href}
                     className="text-[0.9375rem] font-medium text-ink-soft hover:text-brand-700 hover:underline"
                   >
-                    {link.label}
+                    <Tx
+                      en={link.label}
+                      ur={
+                        (
+                          {
+                            "/#about": "تعارف",
+                            "/#products": "پروڈکٹس",
+                            "/#sizes": "سائز",
+                            "/#order": "آرڈر",
+                            "/#reviews": "ریویوز",
+                            "/#faq": "سوالات",
+                            "/#contact": "رابطہ",
+                          } as Record<string, string>
+                        )[link.href] ?? link.label
+                      }
+                    />
                   </a>
                 </li>
               ))}
+              <li>
+                <a
+                  href="/polythene-bags-pakistan/"
+                  className="text-[0.9375rem] font-medium text-ink-soft hover:text-brand-700 hover:underline"
+                >
+                  <Tx en="Buy bulk polythene bags" ur="تھوک پولی تھین بیگز" />
+                </a>
+              </li>
+              <li>
+                <a
+                  href="/contact/"
+                  className="text-[0.9375rem] font-medium text-ink-soft hover:text-brand-700 hover:underline"
+                >
+                  <Tx en="WhatsApp & address" ur="واٹس ایپ اور پتہ" />
+                </a>
+              </li>
             </ul>
           </nav>
 
           <div>
-            <h2 className="text-[0.78rem] font-bold tracking-[0.12em] text-muted uppercase">Contact</h2>
+            <h2 className="text-[0.78rem] font-bold tracking-[0.12em] text-muted uppercase">
+              <Tx en="Contact" ur="رابطہ" />
+            </h2>
             <ul className="mt-4 space-y-3 text-[0.9375rem]">
               <li>
-                <a
-                  href={waLink()}
-                  target="_blank"
-                  rel="noopener noreferrer"
+                <WaPair
                   className="flex items-start gap-2.5 font-semibold text-wa-ink hover:underline"
-                >
-                  <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0" />
-                  WhatsApp {business.phoneDisplay}
-                </a>
+                  urLabel={
+                    <>
+                      <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0" />
+                      واٹس ایپ {business.phoneDisplay}
+                    </>
+                  }
+                  enLabel={
+                    <>
+                      <WhatsAppIcon className="mt-0.5 h-5 w-5 shrink-0" />
+                      WhatsApp {business.phoneDisplay}
+                    </>
+                  }
+                />
               </li>
               <li>
                 <a

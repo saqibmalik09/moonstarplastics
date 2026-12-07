@@ -1,5 +1,6 @@
 import { reviews } from "@/config/business";
 import { QuoteIcon, StarIcon } from "@/components/icons";
+import { Tx } from "@/components/Tx";
 import { Section, SectionHeading } from "@/components/ui";
 
 export function Reviews() {
@@ -9,9 +10,19 @@ export function Reviews() {
     <Section id="reviews" labelledBy="reviews-heading">
       <SectionHeading
         id="reviews-heading"
-        eyebrow="Customer feedback"
-        title="What buyers say about our shopper bags"
-        intro="Feedback from shopkeepers, wholesalers and shops we supply. Ask us for a reference in your own city before you place a large order."
+        eyebrow={<Tx en="Customer feedback" ur="گاہکوں کی رائے" />}
+        title={
+          <Tx
+            en="What buyers say about our shopper bags"
+            ur="خریدار ہمارے شاپر بیگز کے بارے میں کیا کہتے ہیں"
+          />
+        }
+        intro={
+          <Tx
+            en="Feedback from shopkeepers, wholesalers and shops we supply. Ask us for a reference in your own city before you place a large order."
+            ur="دکانداروں اور ہول سیلرز کی رائے۔ بڑے آرڈر سے پہلے اپنے شہر کا ریفرنس مانگ لیں۔"
+          />
+        }
       />
 
       <ul className="grid gap-5 sm:grid-cols-2 lg:grid-cols-4">

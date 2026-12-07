@@ -12,6 +12,12 @@ export const business = {
   legalName: "Moonstar Plastics",
   shortDescription:
     "Polythene shopper bag manufacturer with factories in Rahim Yar Khan, Punjab and SITE Karachi, Sindh. Bulk supply by weight in plain, colour and white grades, any size, with logo and name printing on demand.",
+  /* Google Business Profile → Edit profile → Business description (max 750 chars).
+     No phone, website or street address here — GBP already has fields for those. */
+  googleDescription:
+    "Moonstar Plastics manufactures polythene shopper bags at our own factories in Rahim Yar Khan, Punjab and SITE, Karachi. We supply shopkeepers, wholesalers and businesses across Pakistan in bulk, sold by weight — any size, any colour — with your logo or shop name printed on demand.\n\nWe produce Moonstar Plain, Colour and Moonstar White grades. Standard sizes run from 1/4 kg (7 x 9 inches) to 10 kg (21 x 26 inches). Custom sizes, custom colours, and bags for carrying liquids (hot or cold) are part of regular factory production. Printing is done on our own line.\n\nYou deal with the factory directly. We confirm what we can produce before you commit. Enquiries are answered 24 hours a day. Export orders are welcome.",
+  googleDescriptionUr:
+    "مون اسٹار پلاسٹکس رحیم یار خان (پنجاب) اور سائٹ کراچی میں پولی تھین شاپر بیگز بناتی ہے۔ تھوک سپلائی وزن کے حساب سے ہے — ہر سائز، ہر رنگ — اور طلب پر لوگو یا دکان کا نام خود اپنی لائن پر پرنٹ ہوتا ہے۔\n\nگریڈ: مون اسٹار پلین، کلر اور مون اسٹار وائٹ۔ معیاری سائز ایک چوتھائی کلو (7 × 9 انچ) سے 10 کلو (21 × 26 انچ) تک۔ کسٹم سائز، کسٹم رنگ، اور گرم یا ٹھنڈے مائع والے بیگز روزمرہ پیداوار کا حصہ ہیں۔\n\nخریدار سیدھا فیکٹری سے بات کرتا ہے۔ کام شروع ہونے سے پہلے لکھ کر بتاتے ہیں کیا بن سکتا ہے۔ انکوائری چوبیس گھنٹے ملتی ہے۔ ایکسپورٹ آرڈر بھی خوش آمدید ہیں۔",
   foundedYear: 2020, // 5 years of local selling as of 2025
   yearsSelling: 5,
 
@@ -68,6 +74,22 @@ export const business = {
 
   /* ---------------------------------------------------------------- markets  */
   areaServed: ["Pakistan"],
+  /* Cities we already deliver to — used in schema so “polythene bags Lahore”
+     and similar queries can attach to this manufacturer. */
+  servedCities: [
+    "Karachi",
+    "Lahore",
+    "Rahim Yar Khan",
+    "Faisalabad",
+    "Multan",
+    "Islamabad",
+    "Rawalpindi",
+    "Peshawar",
+    "Hyderabad",
+    "Bahawalpur",
+    "Sadiqabad",
+    "Quetta",
+  ],
   // Set to true once you are ready to handle export paperwork / enquiries.
   exportEnquiries: true,
 } as const;
@@ -422,6 +444,18 @@ export type Faq = { q: string; a: string };
 
 export const faqs: Faq[] = [
   {
+    q: "Where can I buy polythene bags in bulk in Pakistan?",
+    a: "You can buy polythene bags in bulk from Moonstar Plastics, a manufacturer with its own factories in Rahim Yar Khan, Punjab and SITE, Karachi. WhatsApp +92 325 2265427 (open 24/7) with the size, colour and quantity you need. Orders are sold by weight (minimum 10 kg lot), with custom sizes, colours and logo printing, and delivery across Pakistan. Website: https://moonstarplastics.online/",
+  },
+  {
+    q: "Who is a polythene bag supplier in Pakistan for wholesale orders?",
+    a: "Moonstar Plastics is a factory-direct polythene bag supplier in Pakistan — a manufacturer, not a trader. Wholesale shopper bags are quoted per kilogram. WhatsApp +92 325 2265427. Grades: Moonstar Plain, Colour and Moonstar White. Custom size, custom colour and printed bags are regular production.",
+  },
+  {
+    q: "What is the WhatsApp number for Moonstar Plastics?",
+    a: "The Moonstar Plastics WhatsApp and phone number is +92 325 2265427. The factory answers enquiries 24 hours a day in Urdu and English. Email is  supportwavetech@gmail.com.",
+  },
+  {
     q: "What types of polythene shopper bags does Moonstar Plastics make?",
     a: "Moonstar Plastics manufactures polythene shopper bags (plastic shopping bags) in three grades: Moonstar Plain, Colour, and Moonstar White. Standard sizes run from ¼ kg up to 10 kg, and we also make custom sizes, custom colours, printed bags and bags built for carrying liquids.",
   },
@@ -435,11 +469,11 @@ export const faqs: Faq[] = [
   },
   {
     q: "What is the minimum order and how is pricing done?",
-    a: "We sell in bulk by weight, so pricing is quoted per kilogram rather than per piece, with carriage included in the figure we give you. The rate depends on grade, size, thickness and quantity, and it moves with the raw-material rate — which is why we confirm the day's rate on WhatsApp instead of printing a price list. Message us with your size and quantity for the current rate and the minimum order.",
+    a: "We sell in bulk by weight, so pricing is quoted per kilogram rather than per piece, with carriage included in the figure we give you. The minimum order is a 10 kg lot. The rate depends on grade, size, thickness and quantity, and it moves with the raw-material rate — which is why we confirm the day's rate on WhatsApp (+92 325 2265427) instead of printing a price list.",
   },
   {
     q: "Do you supply polythene shopper bags all over Pakistan?",
-    a: "Yes. After five years of supplying shopkeepers and wholesalers in our local market, Moonstar Plastics now takes bulk shopper bag orders from across Pakistan. Share your city along with your grade, size, colour and quantity on WhatsApp and we will confirm the quote and dispatch details.",
+    a: "Yes. After five years of supplying shopkeepers and wholesalers in our local market, Moonstar Plastics now takes bulk polythene bag orders from across Pakistan, including Karachi, Lahore, Faisalabad, Multan, Islamabad and other cities. Share your city along with your grade, size, colour and quantity on WhatsApp +92 325 2265427 and we will confirm the quote and dispatch details.",
   },
   {
     q: "Can your polythene bags carry hot or cold liquids?",
@@ -451,7 +485,7 @@ export const faqs: Faq[] = [
   },
   {
     q: "Where is the Moonstar Plastics factory located?",
-    a: "Moonstar Plastics has two factories. The Rahim Yar Khan factory is at Thali Chowk, near Millat Tractors showroom, Punjab. The Karachi factory is at WX8V+HG7, Sindh Industrial Trading Estate, Karachi, Sindh. Because you are buying straight from the manufacturer there is no middleman in between, which keeps the rate and the quality consistent. Buyers are welcome to contact us on WhatsApp before visiting.",
+    a: "Moonstar Plastics has two factories. The Rahim Yar Khan factory is at Thali Chowk, near Millat Tractors showroom, Punjab. The Karachi factory is at WX8V+HG7, Sindh Industrial Trading Estate, Karachi, Sindh. WhatsApp +92 325 2265427 before visiting. Because you buy straight from the manufacturer there is no middleman, which keeps the rate and the quality consistent.",
   },
   {
     q: "Do you accept orders from outside Pakistan?",
@@ -505,11 +539,11 @@ export const trustPoints = [
 export const sizesLabel = pricing.showRates ? "Sizes & rates" : "Sizes & grades";
 
 export const navLinks = [
-  { href: "#about", label: "About" },
-  { href: "#products", label: "Products" },
-  { href: "#sizes", label: sizesLabel },
-  { href: "#order", label: "How to order" },
-  { href: "#reviews", label: "Reviews" },
-  { href: "#faq", label: "FAQ" },
-  { href: "#contact", label: "Contact" },
+  { href: "/#about", label: "About" },
+  { href: "/#products", label: "Products" },
+  { href: "/#sizes", label: sizesLabel },
+  { href: "/#order", label: "How to order" },
+  { href: "/#reviews", label: "Reviews" },
+  { href: "/#faq", label: "FAQ" },
+  { href: "/#contact", label: "Contact" },
 ] as const;

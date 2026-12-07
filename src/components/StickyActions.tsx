@@ -1,5 +1,6 @@
-import { business, waLink } from "@/config/business";
+import { business } from "@/config/business";
 import { PhoneIcon, WhatsAppIcon } from "@/components/icons";
+import { Tx, WaPair } from "@/components/Tx";
 
 /**
  * Mobile: a fixed two-button action bar at the bottom (call / WhatsApp).
@@ -20,30 +21,43 @@ export function StickyActions() {
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full border-2 border-brand-200 bg-white text-[0.95rem] font-bold text-brand-800"
           >
             <PhoneIcon className="h-5 w-5" />
-            Call now
+            <Tx en="Call now" ur="کال کریں" />
           </a>
-          <a
-            href={waLink()}
-            target="_blank"
-            rel="noopener noreferrer"
+          <WaPair
             className="inline-flex min-h-12 items-center justify-center gap-2 rounded-full bg-wa text-[0.95rem] font-bold text-white"
-          >
-            <WhatsAppIcon className="h-5 w-5" />
-            WhatsApp
-          </a>
+            urLabel={
+              <>
+                <WhatsAppIcon className="h-5 w-5" />
+                واٹس ایپ
+              </>
+            }
+            enLabel={
+              <>
+                <WhatsAppIcon className="h-5 w-5" />
+                WhatsApp
+              </>
+            }
+          />
         </div>
       </div>
 
-      <a
-        href={waLink()}
-        target="_blank"
-        rel="noopener noreferrer"
-        aria-label={`Chat with ${business.brand} on WhatsApp`}
+      <WaPair
+        ariaUr={`${business.brand} واٹس ایپ`}
+        ariaEn={`Chat with ${business.brand} on WhatsApp`}
         className="fixed right-7 bottom-7 z-50 hidden h-14 items-center gap-3 rounded-full bg-wa pr-5 pl-4 font-bold text-white shadow-[0_12px_28px_-8px_rgb(37_211_102/0.8)] transition-colors hover:bg-wa-dark lg:inline-flex"
-      >
-        <WhatsAppIcon className="h-7 w-7" />
-        <span className="text-[0.95rem]">Chat on WhatsApp</span>
-      </a>
+        urLabel={
+          <>
+            <WhatsAppIcon className="h-7 w-7" />
+            <span className="text-[0.95rem]">واٹس ایپ</span>
+          </>
+        }
+        enLabel={
+          <>
+            <WhatsAppIcon className="h-7 w-7" />
+            <span className="text-[0.95rem]">Chat on WhatsApp</span>
+          </>
+        }
+      />
     </>
   );
 }

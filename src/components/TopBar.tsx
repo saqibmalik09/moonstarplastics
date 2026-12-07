@@ -1,6 +1,9 @@
-import { business, cityLine, navLinks, waLink } from "@/config/business";
+import Link from "next/link";
+import { business, cityLine, navLinks } from "@/config/business";
 import { LogoMark } from "@/components/Logo";
 import { ClockIcon, PhoneIcon, PinIcon, WhatsAppIcon } from "@/components/icons";
+import { LangSelect } from "@/components/I18n";
+import { Tx, WaPair } from "@/components/Tx";
 import { SHELL } from "@/components/ui";
 
 /**
@@ -15,9 +18,17 @@ export function TopBar() {
         <div className={`${SHELL} flex h-9 min-w-0 items-center justify-between gap-3 text-[0.78rem]`}>
           <p className="flex shrink-0 items-center gap-1.5 font-medium whitespace-nowrap">
             <ClockIcon className="h-3.5 w-3.5 shrink-0 text-accent-400" />
-            <span>{business.open24x7 ? "Open 24/7" : business.hoursLabel}</span>
+            <span>
+              {business.open24x7 ? (
+                <Tx en="Open 24/7" ur="چوبیس گھنٹے کھلا" />
+              ) : (
+                business.hoursLabel
+              )}
+            </span>
             <span className="mx-1 hidden text-brand-400 sm:inline">•</span>
-            <span className="hidden sm:inline">Factory direct — no middleman</span>
+            <span className="hidden sm:inline">
+              <Tx en="Factory direct — no middleman" ur="سیدھا فیکٹری سے" />
+            </span>
           </p>
           <p className="flex min-w-0 items-center gap-1.5">
             <PinIcon className="h-3.5 w-3.5 shrink-0 text-accent-400" />
@@ -29,8 +40,8 @@ export function TopBar() {
       {/* Main bar */}
       <div className="border-b border-line bg-white/95 shadow-bar backdrop-blur-sm supports-[backdrop-filter]:bg-white/85">
         <div className={`${SHELL} flex h-16 min-w-0 items-center justify-between gap-2 sm:gap-3`}>
-          <a
-            href="#top"
+          <Link
+            href="/"
             className="flex min-w-0 items-center gap-2 rounded-lg sm:gap-2.5 xl:shrink-0"
             aria-label={`${business.brand} — back to top`}
           >
@@ -40,10 +51,10 @@ export function TopBar() {
                 {business.brand}
               </span>
               <span className="mt-0.5 truncate text-[0.68rem] font-semibold tracking-[0.1em] text-muted uppercase">
-                Shopper bag factory
+                <Tx en="Shopper bag factory" ur="شاپر بیگ فیکٹری" />
               </span>
             </span>
-          </a>
+          </Link>
 
           {/* shrink-0 + nowrap: without them the 7 labels squeeze and wrap, and
               "How to order" / "Sizes & grades" spill out of the 64px bar. */}
@@ -55,14 +66,30 @@ export function TopBar() {
                     href={link.href}
                     className="block rounded-full px-2.5 py-2 text-[0.9rem] font-semibold whitespace-nowrap text-ink-soft transition-colors hover:bg-brand-50 hover:text-brand-700"
                   >
-                    {link.label}
+                    <Tx
+                      en={link.label}
+                      ur={
+                        (
+                          {
+                            "/#about": "تعارف",
+                            "/#products": "پروڈکٹس",
+                            "/#sizes": "سائز",
+                            "/#order": "آرڈر",
+                            "/#reviews": "ریویوز",
+                            "/#faq": "سوالات",
+                            "/#contact": "رابطہ",
+                          } as Record<string, string>
+                        )[link.href] ?? link.label
+                      }
+                    />
                   </a>
                 </li>
               ))}
             </ul>
           </nav>
 
-          <div className="flex shrink-0 items-center gap-2">
+          <div className="flex shrink-0 items-center gap-1.5 sm:gap-2">
+            <LangSelect />
             <a
               href={`tel:${business.phoneHref}`}
               aria-label={`Call ${business.phoneDisplay}`}
@@ -71,18 +98,23 @@ export function TopBar() {
               <PhoneIcon className="h-4 w-4" />
               <span className="xl:hidden">{business.phoneDisplay}</span>
             </a>
-            {/* Icon-only on phones so the brand name fits; the bottom bar already
-                has a full-width WhatsApp button. */}
-            <a
-              href={waLink()}
-              target="_blank"
-              rel="noopener noreferrer"
-              aria-label={`Chat with ${business.brand} on WhatsApp`}
+            <WaPair
+              ariaUr={`${business.brand} واٹس ایپ`}
+              ariaEn={`Chat with ${business.brand} on WhatsApp`}
               className="inline-flex min-h-11 min-w-11 items-center justify-center gap-2 rounded-full bg-wa px-2.5 text-[0.9rem] font-bold text-white shadow-[0_6px_16px_-6px_rgb(37_211_102/0.8)] transition-colors hover:bg-wa-dark sm:px-5"
-            >
-              <WhatsAppIcon className="h-5 w-5 shrink-0" />
-              <span className="hidden whitespace-nowrap sm:inline">WhatsApp now</span>
-            </a>
+              urLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                  <span className="hidden whitespace-nowrap sm:inline">واٹس ایپ</span>
+                </>
+              }
+              enLabel={
+                <>
+                  <WhatsAppIcon className="h-5 w-5 shrink-0" />
+                  <span className="hidden whitespace-nowrap sm:inline">WhatsApp now</span>
+                </>
+              }
+            />
           </div>
         </div>
       </div>

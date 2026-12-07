@@ -1,5 +1,6 @@
 import { business, formatAddress, locations, trustPoints } from "@/config/business";
 import { trustIcons } from "@/components/icons";
+import { Tx } from "@/components/Tx";
 import { Card, IconBubble, Section, SectionHeading } from "@/components/ui";
 
 export function About() {
@@ -7,12 +8,12 @@ export function About() {
     <Section id="about" tone="surface" labelledBy="about-heading">
       <SectionHeading
         id="about-heading"
-        eyebrow="About the factory"
+        eyebrow={<Tx en="About the factory" ur="فیکٹری کے بارے میں" />}
         title={
-          <>
-            Pakistan&apos;s polythene shopper bag manufacturer, direct from our factories in
-            Rahim Yar Khan and Karachi
-          </>
+          <Tx
+            en="Pakistan's polythene shopper bag manufacturer, direct from our factories in Rahim Yar Khan and Karachi"
+            ur="پاکستان کا پولی تھین شاپر بیگ مینوفیکچرر — رحیم یار خان اور کراچی کی فیکٹریاں"
+          />
         }
       />
 
@@ -42,9 +43,9 @@ export function About() {
             out of the shop becomes your advertisement.
           </p>
           <p className="rounded-card border-l-4 border-accent-400 bg-white px-5 py-4 text-[1rem] font-medium text-ink-soft shadow-card">
-            Tell us the size, the colour, the printing and the quantity you need. We confirm what we can
-            produce before you commit to anything — that is how both local shopkeepers and
-            international buyers can check us without risk.
+            Tell us the size, the colour, the printing and the quantity you need on WhatsApp{" "}
+            {business.phoneDisplay}. We confirm what we can produce before you commit to anything —
+            that is how both local shopkeepers and international buyers can check us without risk.
           </p>
         </div>
 
