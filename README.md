@@ -163,9 +163,9 @@ public/
   llms.txt               business summary + size chart for AI crawlers
   images/                factory photos (factory-1.jpg … factory-4.jpg)
 deploy/
-  setup-droplet.sh       first-time Ubuntu/DigitalOcean install (nginx, node, certbot)
+  install-nginx.sh       add this vhost only (does not touch Maxlive or other sites)
   deploy.sh              git pull → build → publish to /var/www
-  nginx.conf             moonstarplastics.online vhost
+  nginx.conf             moonstarplastics.online vhost (HTTP; certbot adds TLS)
 scripts/
   optimize-images.mjs    photo → responsive WebP + og.jpg (runs on prebuild)
   make-test-images.mjs   placeholder photos for previewing the layout
@@ -208,36 +208,45 @@ droplet to *build* after `git pull`.
 
 ### DNS (DigitalOcean → Networking → Domains)
 
-Keep the three **NS** records you already have (`ns1` / `ns2` / `ns3.digitalocean.com`).
-Add the **A** records. Replace `YOUR_DROPLET_IPV4` with the IPv4 on the droplet
-page (Networking → public IPv4).
+The registrar is still **GoDaddy** (`ns23.domaincontrol.com` / `ns24.domaincontrol.com`).
+The DigitalOcean NS records in the DO panel do nothing until the registrar
+nameservers are changed, **or** you add A records in GoDaddy DNS.
 
-| Type | Hostname | Value | TTL |
-| --- | --- | --- | --- |
-| NS | `@` | `ns1.digitalocean.com.` | 1800 | already set |
-| NS | `@` | `ns2.digitalocean.com.` | 1800 | already set |
-| NS | `@` | `ns3.digitalocean.com.` | 1800 | already set |
-| **A** | `@` | `YOUR_DROPLET_IPV4` | 3600 | **add this** |
-| **A** | `www` | `YOUR_DROPLET_IPV4` | 3600 | **add this** |
+On the droplet: `curl -4 ifconfig.me` — that IPv4 is the A-record value.
 
-Optional if the droplet has IPv6: **AAAA** `@` and `www` → the droplet IPv6.
+**Fast path (keep GoDaddy DNS):** at GoDaddy DNS, delete forwarding/parking,
+then add:
 
-Do **not** add NS records at the registrar *and* extra NS records here — the
-registrar should already name DigitalOcean as the nameservers.
+| Type | Hostname | Value |
+| --- | --- | --- |
+| A | `@` | droplet IPv4 from `curl -4 ifconfig.me` |
+| A | `www` | same IPv4 |
 
-### First time on a fresh Ubuntu droplet
+**Or** at GoDaddy set nameservers to `ns1.digitalocean.com`,
+`ns2.digitalocean.com`, `ns3.digitalocean.com`, then in DigitalOcean add those
+same A records.
+
+Until the public A record is the droplet, HTTPS will show
+`ERR_SSL_UNRECOGNIZED_NAME_ALERT` (GoDaddy parking). Optional if the droplet has
+IPv6: **AAAA** `@` and `www` → the droplet IPv6.
+
+### On CallingServer (nginx already installed — Maxlive and others stay as they are)
+
+Do **not** run `setup-droplet.sh` as a package installer. It only forwards to
+`install-nginx.sh`, which adds **one** vhost and does not apt-get, UFW, or
+touch other sites.
 
 ```bash
-# as root, after the A records exist
-git clone https://github.com/saqibmalik09/moonstarplastics.git /opt/moonstarplastics
-sudo bash /opt/moonstarplastics/deploy/setup-droplet.sh
+cd /opt/moonstarplastics && git pull --ff-only origin main
+sudo bash /opt/moonstarplastics/deploy/install-nginx.sh
 ```
 
-### Every later update
+### Every later content update
 
 ```bash
 sudo bash /opt/moonstarplastics/deploy/deploy.sh
 ```
 
 That pulls `main`, runs `npm ci` + `npm run build`, and copies `out/` to
-`/var/www/moonstarplastics.online`.
+`/var/www/moonstarplastics.online`. Nginx is not reloaded unless you change the
+vhost.
