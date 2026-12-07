@@ -1,0 +1,166 @@
+@import "tailwindcss";
+
+/* ==========================================================================
+   Design tokens
+   Navy (trust / industrial) + amber (energy, highlights) + WhatsApp green.
+   High contrast on white — reads well on cheap phone screens in daylight.
+   ========================================================================== */
+@theme {
+  /* brand — deep steel blue */
+  --color-brand-50: #eff6ff;
+  --color-brand-100: #dbeafe;
+  --color-brand-200: #bfdbfe;
+  --color-brand-300: #93c5fd;
+  --color-brand-400: #60a5fa;
+  --color-brand-500: #2e6fd8;
+  --color-brand-600: #1e5bb8;
+  --color-brand-700: #17498f;
+  --color-brand-800: #133a72;
+  --color-brand-900: #102f5c;
+  --color-brand-950: #0a1f3d;
+
+  /* accent — amber */
+  --color-accent-50: #fff8eb;
+  --color-accent-100: #fdedc8;
+  --color-accent-200: #fbdc93;
+  --color-accent-300: #fbc95c;
+  --color-accent-400: #f9b335;
+  --color-accent-500: #f59e0b;
+  --color-accent-600: #d97706;
+  --color-accent-700: #b45309;
+
+  /* WhatsApp */
+  --color-wa: #25d366;
+  --color-wa-dark: #1ebe5a;
+  --color-wa-ink: #0f7a43;
+
+  /* neutrals */
+  --color-ink: #0e1a2b;
+  --color-ink-soft: #35425a;
+  --color-body: #4b5a71;
+  --color-muted: #6b7a90;
+  --color-line: #e3eaf3;
+  --color-surface: #f4f7fb;
+  --color-surface-2: #eaf1f9;
+
+  /* type */
+  --font-sans: var(--font-inter), ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+  --font-display: var(--font-poppins), var(--font-inter), ui-sans-serif, system-ui, sans-serif;
+  /* Urdu uses fonts already on the device — nothing to download. If the phone
+     has a Nastaliq face installed it is used; otherwise it falls back to the
+     system Naskh/Arabic face, which every Android and iOS device ships. */
+  --font-urdu: "Noto Nastaliq Urdu", "Jameel Noori Nastaleeq", "Alvi Nastaleeq",
+    "Noto Naskh Arabic", "Geeza Pro", "Urdu Typesetting", serif;
+
+  /* elevation */
+  --shadow-card: 0 1px 2px rgb(14 26 43 / 0.04), 0 6px 20px -8px rgb(14 26 43 / 0.12);
+  --shadow-card-hover: 0 2px 4px rgb(14 26 43 / 0.06), 0 14px 32px -10px rgb(14 26 43 / 0.2);
+  --shadow-bar: 0 1px 0 rgb(14 26 43 / 0.06), 0 6px 18px -12px rgb(14 26 43 / 0.25);
+
+  /* radii */
+  --radius-card: 1rem;
+  --radius-xl2: 1.25rem;
+}
+
+/* ==========================================================================
+   Base
+   ========================================================================== */
+@layer base {
+  html {
+    scroll-behavior: smooth;
+    /* keeps anchor targets clear of the sticky header */
+    scroll-padding-top: 5.5rem;
+    -webkit-text-size-adjust: 100%;
+  }
+
+  body {
+    background-color: #ffffff;
+    color: var(--color-body);
+    font-family: var(--font-sans);
+    font-size: 1rem;
+    line-height: 1.65;
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+    overflow-wrap: break-word;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4 {
+    color: var(--color-ink);
+    font-family: var(--font-display);
+    font-weight: 700;
+    letter-spacing: -0.015em;
+    line-height: 1.18;
+    text-wrap: balance;
+  }
+
+  p {
+    text-wrap: pretty;
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-brand-500);
+    outline-offset: 2px;
+    border-radius: 4px;
+  }
+
+  ::selection {
+    background-color: var(--color-brand-100);
+    color: var(--color-brand-900);
+  }
+
+  /* Honour the OS "reduce motion" setting everywhere. */
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.001ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.001ms !important;
+      scroll-behavior: auto !important;
+    }
+  }
+}
+
+/* ==========================================================================
+   Small helpers used by more than one section
+   ========================================================================== */
+@layer components {
+  /* Horizontal snap track for the carousel and the mobile card rails. */
+  .snap-track {
+    display: flex;
+    overflow-x: auto;
+    scroll-snap-type: x mandatory;
+    scrollbar-width: none;
+    -webkit-overflow-scrolling: touch;
+    overscroll-behavior-x: contain;
+  }
+  .snap-track::-webkit-scrollbar {
+    display: none;
+  }
+  .snap-item {
+    scroll-snap-align: center;
+    flex: 0 0 100%;
+  }
+
+  /* Diagonal hairline pattern behind the hero — pure CSS, no image request. */
+  .hero-grid {
+    background-image:
+      radial-gradient(60rem 30rem at 85% -10%, rgb(46 111 216 / 0.1), transparent 70%),
+      radial-gradient(40rem 24rem at 0% 0%, rgb(245 158 11 / 0.1), transparent 70%),
+      linear-gradient(to bottom, #ffffff, var(--color-surface));
+  }
+
+  .accent-underline {
+    background-image: linear-gradient(to right, var(--color-accent-400), var(--color-accent-600));
+    background-position: 0 100%;
+    background-repeat: no-repeat;
+    background-size: 100% 0.22em;
+    padding-bottom: 0.06em;
+  }
+}
