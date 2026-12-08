@@ -57,7 +57,9 @@ export const business = {
   // IMPORTANT: set NEXT_PUBLIC_SITE_URL to your real domain before deploying.
   siteUrl: (process.env.NEXT_PUBLIC_SITE_URL || "https://moonstarplastics.online").replace(/\/$/, ""),
   // Google Search Console HTML-tag verification value (content="..." only).
-  gscVerification: process.env.NEXT_PUBLIC_GSC_VERIFICATION || "",
+  // Public string — appears in <head> as <meta name="google-site-verification">.
+  gscVerification:
+    process.env.NEXT_PUBLIC_GSC_VERIFICATION || "CvQSn07TBjOML71jtZCsjp0eNRLBYQYANpKZgA26rIQ",
   bingVerification: process.env.NEXT_PUBLIC_BING_VERIFICATION || "",
   // Shown in the footer so visitors and AI crawlers see content freshness.
   lastUpdated: "December 2026",
