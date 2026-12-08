@@ -18,10 +18,19 @@ fi
 cd "${APP_DIR}"
 # `npm run build` regenerates src/config/image-manifest.json with a new
 # timestamp, which leaves the checkout dirty and aborts the next pull.
-git checkout -- src/config/image-manifest.json 2>/dev/null || true
+# Discard it before fetch/pull. (This deploy machine should never edit that file.)
+git restore --worktree --staged --source=HEAD -- src/config/image-manifest.json 2>/dev/null \
+  || git checkout HEAD -- src/config/image-manifest.json 2>/dev/null \
+  || true
 git fetch origin
 git checkout "${BRANCH}"
-git pull --ff-only origin "${BRANCH}"
+# If a previous build left the tree dirty again, force-clean only that path,
+# then fast-forward. Never use reset --hard here — other local files may matter.
+if ! git pull --ff-only origin "${BRANCH}"; then
+  git restore --worktree --staged --source=HEAD -- src/config/image-manifest.json 2>/dev/null \
+    || git checkout HEAD -- src/config/image-manifest.json
+  git pull --ff-only origin "${BRANCH}"
+fi
 
 npm ci
 npm run build
